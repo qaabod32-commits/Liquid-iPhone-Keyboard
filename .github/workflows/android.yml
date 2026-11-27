@@ -27,8 +27,12 @@ jobs:
           mkdir -p /tmp/project
           unzip -q LiquidIPhoneKeyboard_Project.zip -d /tmp/project
           cd /tmp/project
-          PROJECT_DIR=$(find . -maxdepth 3 -name "gradlew" -exec dirname {} \;)
-          cd "$PROJECT_DIR"
+          ROOT_DIR=$(find . -name "gradlew" | head -n 1 | sed 's|/[^/]*$||')
+          if [ -z "$ROOT_DIR" ] || [ "$ROOT_DIR" = "." ]; then
+            ROOT_DIR="."
+          fi
+          cd "$ROOT_DIR"
+          chmod +x gradlew
           ./gradlew assembleDebug
 
       - name: Upload APK
