@@ -27,7 +27,7 @@ jobs:
           mkdir -p /tmp/project
           unzip -q LiquidIPhoneKeyboard_Project.zip -d /tmp/project
           cd /tmp/project
-          GRADLE_FILE=$(find . -name "gradlew" | head -n 1)
+          GRADLE_FILE=$(find . -name "gradlew" -type f | head -n 1)
           if [ -z "$GRADLE_FILE" ]; then
             echo "Error: gradlew not found"
             exit 1
