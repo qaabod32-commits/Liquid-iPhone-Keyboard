@@ -22,17 +22,16 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Debug Project Structure
+      - name: Build APK
         run: |
           mkdir -p /tmp/project
           unzip -q LiquidIPhoneKeyboard_Project.zip -d /tmp/project
-          echo "=== Directory Structure ==="
-          ls -R /tmp/project
-          echo "=== Searching for gradlew ==="
-          find /tmp/project -name "gradlew"
+          cd /tmp/project/LiquidIPhoneKeyboard
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-      - name: Upload Debug Log
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Debug-Log
-          path: /tmp/project
+          name: Liquid-iPhone-Keyboard-APK
+          path: /tmp/project/LiquidIPhoneKeyboard/app/build/outputs/apk/debug/app-debug.apk
