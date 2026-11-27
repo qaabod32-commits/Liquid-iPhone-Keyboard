@@ -22,21 +22,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build APK
+      - name: Debug Project Structure
         run: |
           mkdir -p /tmp/project
           unzip -q LiquidIPhoneKeyboard_Project.zip -d /tmp/project
-          cd /tmp/project
-          ROOT_DIR=$(find . -name "gradlew" | head -n 1 | sed 's|/[^/]*$||')
-          if [ -z "$ROOT_DIR" ] || [ "$ROOT_DIR" = "." ]; then
-            ROOT_DIR="."
-          fi
-          cd "$ROOT_DIR"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          echo "=== Directory Structure ==="
+          ls -R /tmp/project
+          echo "=== Searching for gradlew ==="
+          find /tmp/project -name "gradlew"
 
-      - name: Upload APK
+      - name: Upload Debug Log
         uses: actions/upload-artifact@v4
         with:
-          name: Liquid-iPhone-Keyboard-APK
-          path: "**/outputs/apk/debug/app-debug.apk"
+          name: Debug-Log
+          path: /tmp/project
